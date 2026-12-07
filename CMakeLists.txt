@@ -22,7 +22,7 @@ endif()
 option(CLIP_EXAMPLES "Compile clip examples" on)
 option(CLIP_TESTS "Compile clip tests" on)
 option(CLIP_INSTALL "Enable clip installation" on)
-if(UNIX AND NOT APPLE)
+if(UNIX AND NOT APPLE AND NOT ANDROID)
   option(CLIP_X11_WITH_PNG "Compile with libpng to support copy/paste image in png format" on)
 endif()
 
@@ -78,7 +78,7 @@ elseif(APPLE)
 
   target_sources(clip PRIVATE clip_osx.mm)
   target_link_libraries(clip ${COCOA_LIBRARY})
-elseif(UNIX AND NOT EMSCRIPTEN)
+elseif(UNIX AND NOT EMSCRIPTEN AND NOT ANDROID)
   include(CheckIncludeFiles)
   check_include_files(xcb/xcb.h HAVE_XCB_XLIB_H)
 
